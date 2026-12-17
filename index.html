@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المهمة 01 - تطبيق الطقس</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>المهمة 01 - تطبيق الطقس</h1>
+    <p>الأسبوع 10 — واجهة Fetch API والتخزين المحلي (localStorage)</p>
+  </header>
+
+  <main>
+    <!-- نموذج البحث -->
+    <form id="search-form" autocomplete="off">
+      <input type="text" id="city-input" placeholder="اكتب اسم المدينة (مثلاً: London أو Gaza أو Tokyo)..." aria-label="اسم المدينة">
+      <button type="submit" id="search-btn">بحث</button>
+    </form>
+
+    <!-- عمليات البحث الأخيرة (من localStorage) -->
+    <section class="history">
+      <div class="history-head">
+        <h2>عمليات البحث الأخيرة</h2>
+        <button type="button" id="clear-history" class="link-btn" hidden>مسح السجل</button>
+      </div>
+      <ul id="history-list"></ul>
+      <p id="history-empty" class="hint">لا توجد عمليات بحث بعد.</p>
+    </section>
+
+    <!-- رسائل التحميل والأخطاء -->
+    <div id="status" class="status" role="status" hidden></div>
+
+    <!-- بطاقة الطقس -->
+    <section id="weather-card" class="card" hidden>
+      <div class="card-top">
+        <div>
+          <h2 id="w-city"></h2>
+          <p id="w-desc"></p>
+        </div>
+        <div class="temp-box">
+          <span id="w-icon" class="icon" aria-hidden="true"></span>
+          <span class="temp"><span id="w-temp"></span>°C</span>
+        </div>
+      </div>
+
+      <div class="details">
+        <div class="tile">
+          <span class="tile-label">الإحساس الفعلي</span>
+          <strong><span id="w-feels"></span>°C</strong>
+        </div>
+        <div class="tile">
+          <span class="tile-label">الرطوبة</span>
+          <strong><span id="w-humidity"></span>%</strong>
+        </div>
+        <div class="tile">
+          <span class="tile-label">سرعة الرياح</span>
+          <strong><span id="w-wind"></span> كم/س</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>جامعة الأقصى — تصميم وإدارة مواقع الإنترنت 1</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

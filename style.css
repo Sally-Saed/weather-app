@@ -1,0 +1,192 @@
+:root {
+  --cream: #EFECE3;   /* الخلفية */
+  --sky:   #8FABD4;   /* العناصر الفاتحة */
+  --blue:  #4A70A9;   /* اللون الرئيسي */
+  --black: #000000;   /* النصوص والتذييل */
+  --white: #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--cream);
+  color: var(--black);
+  line-height: 1.6;
+}
+
+/* ===== الترويسة ===== */
+header {
+  background: var(--blue);
+  color: var(--white);
+  border-bottom: 4px solid var(--sky);
+  padding: 20px 24px;
+}
+header h1 { font-size: 1.5rem; }
+header p  { font-size: 0.95rem; opacity: 0.9; }
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 28px 16px;
+}
+
+/* ===== نموذج البحث ===== */
+#search-form { display: flex; gap: 10px; }
+
+#city-input {
+  flex: 1;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 14px 16px;
+  color: var(--black);
+  background: var(--white);
+  border: 2px solid var(--sky);
+  border-radius: 14px;
+}
+#city-input::placeholder { color: var(--blue); opacity: 0.7; }
+#city-input:focus { outline: none; border-color: var(--blue); }
+
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+}
+button:hover:not(:disabled)  { filter: brightness(0.92); }
+button:active:not(:disabled) { transform: scale(0.96); }
+button:focus-visible { outline: 3px solid var(--black); outline-offset: 2px; }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+#search-btn {
+  padding: 0 28px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--blue);
+  border: none;
+  border-radius: 14px;
+}
+
+/* ===== عمليات البحث الأخيرة ===== */
+.history { margin: 20px 0; }
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.history h2 { font-size: 0.95rem; color: var(--blue); }
+
+.link-btn {
+  font-size: 0.85rem;
+  color: var(--blue);
+  background: none;
+  border: none;
+  text-decoration: underline;
+}
+
+#history-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  padding: 6px 16px;
+  color: var(--black);
+  background: var(--sky);
+  border: none;
+  border-radius: 999px;
+}
+.chip:hover { background: var(--blue) !important; color: var(--white); filter: none !important; }
+
+.hint { font-size: 0.9rem; color: var(--blue); opacity: 0.8; }
+
+/* ===== حالة التحميل والخطأ ===== */
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  background: var(--white);
+  border-radius: 14px;
+}
+.status.error {
+  justify-content: flex-start;
+  border-right: 6px solid var(--black);
+  font-weight: 600;
+}
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--sky);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== بطاقة الطقس ===== */
+.card {
+  color: var(--white);
+  background: var(--blue);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.card h2 { font-size: 1.8rem; }
+.card-top p { font-size: 1.1rem; opacity: 0.95; }
+
+.temp-box { display: flex; align-items: center; gap: 10px; }
+.icon { font-size: 3.4rem; line-height: 1; }
+.temp {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px;
+  color: var(--black);
+  background: var(--sky);
+  border-radius: 14px;
+}
+.tile-label { font-size: 0.9rem; }
+.tile strong { font-size: 1.3rem; }
+
+/* ===== التذييل ===== */
+footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.9rem;
+  color: var(--cream);
+  background: var(--black);
+}
+
+@media (max-width: 480px) {
+  .card-top { flex-direction: column; align-items: flex-start; }
+  #search-btn { padding: 0 18px; }
+}
